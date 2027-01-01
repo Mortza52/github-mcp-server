@@ -7,6 +7,21 @@
 
 > The remote GitHub MCP server is hosted by GitHub at `https://api.githubcopilot.com/mcp/` and supports Streamable HTTP.
 
+## Native Codex Plugin
+
+The repository includes a native Codex plugin for the hosted GitHub MCP server. Add the repository as a marketplace and install the plugin:
+
+```bash
+codex plugin marketplace add github/github-mcp-server
+codex plugin add github-mcp-server@github-mcp-server
+```
+
+Set `GITHUB_PAT_TOKEN` in the environment before starting Codex. The plugin reads the token from this environment variable and does not store it in the repository. To use a local checkout instead, add its absolute path as the marketplace source:
+
+```bash
+codex plugin marketplace add /absolute/path/to/github-mcp-server
+```
+
 ## Remote Configuration
 
 Edit `~/.codex/config.toml` (shared by CLI and IDE extension) and add:
